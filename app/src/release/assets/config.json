@@ -1,0 +1,7 @@
+{
+  "BP_PERIOD_MINUTES": 15,
+  "BP_WEEKDAYS": [1, 2, 5, 7],
+  "BP_BEGIN_TIME": "09:00",
+  "BP_FINISH_TIME": "18:00",
+  "BP_DBUG": false
+}
