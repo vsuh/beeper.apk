@@ -14,7 +14,8 @@ Beeper — это фоновое Android-приложение, которое п
   "BP_WEEKDAYS": [1, 2, 5, 7], // 1 - Понедельник, 7 - Воскресенье
   "BP_BEGIN_TIME": "09:00",
   "BP_FINISH_TIME": "18:00",
-  "BP_DBUG": false // Если true, первый тик сработает моментально при запуске
+  "BP_DBUG": false, // Если true, первый тик сработает моментально при запуске
+  "BP_VOLUME": 0.2  // Громкость воспроизведения tick.wav
 }
 ```
 **Важно:** Для изменения настроек необходимо изменить `config.json` в соответствующей папке и пересобрать приложение нужного типа (`assembleDebug` или `assembleRelease`). Также не забудьте положить свой `tick.wav` в общую папку `app/src/main/assets/`.
@@ -27,6 +28,49 @@ Beeper — это фоновое Android-приложение, которое п
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 Флаг `-r` используется для переустановки/обновления приложения с сохранением данных.
+
+
+
+## Сборка Release версии
+
+### Подписание и сборка
+
+Для сборки готового Release APK:
+
+```bash
+# Собрать и подписать Release версию
+./gradlew assembleRelease
+```
+
+APK появится здесь:
+```
+app/build/outputs/apk/release/app-release.apk
+```
+
+**Важно:** Убедитесь, что у вас настроено подписание в `app/build.gradle.kts` или через `keystore.properties` с параметрами:
+- `storeFile` — путь к файлу keystore
+- `storePassword` — пароль к keystore
+- `keyAlias` — имя ключа
+- `keyPassword` — пароль к ключу
+
+## Релизы на GitHub
+
+Чтобы загрузить APK на GitHub Releases:
+
+1. **Собрите Release APK:**
+   ```bash
+   ./gradlew assembleRelease
+   ```
+
+2. **Создайте тег и push:**
+   ```bash
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+3. **Используйте GitHub Actions** (опционально) для автоматической сборки и загрузки, или загрузите вручную через веб-интерфейс GitHub на странице Releases.
+
+- `app-release.apk` — готовое подписанное приложение для установки на устройства
 
 ## Разрешения и запуск
 
