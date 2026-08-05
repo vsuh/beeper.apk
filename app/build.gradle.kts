@@ -23,8 +23,8 @@ android {
         applicationId = "com.beeper.vscraft"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.3"
+        versionCode = 4
+        versionName = "1.0.4"
     }
 
     signingConfigs {
