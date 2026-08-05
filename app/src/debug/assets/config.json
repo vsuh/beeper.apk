@@ -1,7 +1,14 @@
 {
-  "BP_PERIOD_MINUTES": 30,
-  "BP_WEEKDAYS": [1, 2, 3, 4, 5],
+  "BP_PERIOD_MINUTES": 3,
+  "BP_WEEKDAYS": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
   "BP_BEGIN_TIME": "09:00",
   "BP_FINISH_TIME": "18:01",
-  "BP_DBUG": true
+  "BP_DBUG": false,
+  "BP_VOLUME": 0.2
 }
