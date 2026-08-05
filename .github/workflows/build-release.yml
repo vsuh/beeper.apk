@@ -1,0 +1,29 @@
+name: Build Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'  # срабатывает на теги вроде v1.0.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      
+      - name: Build APK
+        run: ./gradlew assembleRelease
+      
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: app/build/outputs/apk/release/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
