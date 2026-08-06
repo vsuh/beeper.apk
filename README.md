@@ -72,6 +72,35 @@ app/build/outputs/apk/release/app-release.apk
 
 - `app-release.apk` — готовое подписанное приложение для установки на устройства
 
+## Скрипт сборки
+
+Для автоматической сборки (на windows) и загрузки собранного APK на Linux хост создан скрипт `bld.bat`. Чтобы получить собранное приложение в каталоге, из которого можно запустить `adb install` выполните:
+
+```bash
+bld.bat Release
+```
+
+адрес для копирования apk указывается в третей строке скрипта (scpTARGET), например:
+
+```cmd
+set "scpTARGET=username@192.168.100.34:/tmp"
+set "scpPRM=-P 9022 -i %USERPROFILE%\.ssh\id_ed25519"
+```
+
+пример запуска:
+
+```cmd
+PS > .\bld.bat release                                                                                                         
+Running: gradlew assemblerelease log in file build-release.log
+
+[SUCCESS] Build completed.
+APK file(s) location:
+D:\folder\project\beeper-apk\app\build\outputs\apk\release\app-release.apk done.
+scp -P 22 -i C:\Users\me\.ssh\id_ed25519 app\build\outputs\apk\Release\app-release.apk me@192.168.100.116:/tmp
+app-release.apk                                                                                                                     100%  246KB   6.9MB/s   00:00    
+Copied app-release.apk ==> me@192.168.100.116:/tmp
+```
+
 ## Разрешения и запуск
 
 Приложение спроектировано для работы в фоне, поэтому системе Android требуется дать на это разрешение:

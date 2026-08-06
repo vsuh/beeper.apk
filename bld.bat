@@ -1,6 +1,9 @@
 @echo off
 setlocal ENABLEEXTENSIONS
 
+REM set scpTARGET=mecool:tmp
+set scpTARGET=vsuh@192.168.2.16:/tmp
+set scpPRM=-P 22 -i %USERPROFILE%\.ssh\id_ed25519
 set TASK=%*
 if "%TASK%"=="" set TASK=Debug
 echo Running: gradlew assemble%TASK% log in file build-%TASK%.log
@@ -14,16 +17,14 @@ echo.
 echo [SUCCESS] Build completed.
 echo APK file(s) location:
 for /r app\build\outputs\apk\%TASK% %%I in (*.apk) do (
-    echo %%I
+    echo %%I done.
 )
-::    keytool -printcert -jarfile %%I
 
 IF /I "%TASK%"=="Release" (
-    scp app\build\outputs\apk\Release\app-release.apk mecool:tmp
-    echo "Copied app-release.apk ==> mecool:tmp"
+    echo scp %scpPRM% app\build\outputs\apk\Release\app-release.apk %scpTARGET%
+    scp %scpPRM% app\build\outputs\apk\Release\app-release.apk %scpTARGET%  && echo Copied app-release.apk ==^> %scpTARGET%
     )
 
 IF /I "%TASK%"=="Debug" (
-    scp app\build\outputs\apk\debug\app-debug.apk mecool::tmp
-    echo "Copied app-debug.apk ==> mecool:tmp"
+    scp %scpPRM% app\build\outputs\apk\debug\app-debug.apk %scpTARGET%  && echo Copied app-debug.apk ==^> %scpTARGET%
     )
