@@ -19,12 +19,12 @@ jobs:
       
       - name: Restore keystore and properties
         run: |
-          mkdir -p ../_secrets/beeper-apk
-          echo "${{ secrets.KEYSTORE_PROPERTIES }}" > ../_secrets/beeper-apk/keystore.properties
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > ../_secrets/beeper-apk/vscraft-release-key.jks
+          mkdir -p ../../_secrets/beeper-apk
+          echo "${{ secrets.KEYSTORE_PROPERTIES }}" > ../../_secrets/beeper-apk/keystore.properties
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > ../../_secrets/beeper-apk/vscraft-release-key.jks
           echo "=== Checking files ==="
-          ls -la ../_secrets/beeper-apk/
-          cat ../_secrets/beeper-apk/keystore.properties
+          ls -la ../../_secrets/beeper-apk/
+          cat ../../_secrets/beeper-apk/keystore.properties
       
       - name: Build Release APK
         run: |
