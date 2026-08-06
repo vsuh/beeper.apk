@@ -1,9 +1,8 @@
 name: Build Release APK
-
 on:
   push:
     tags:
-      - 'v*'  # срабатывает на теги вроде v1.0.0
+      - 'v*'
 
 jobs:
   build:
@@ -23,13 +22,13 @@ jobs:
           mkdir -p _secrets/beeper-apk
           echo "${{ secrets.KEYSTORE_PROPERTIES }}" > _secrets/beeper-apk/keystore.properties
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > _secrets/beeper-apk/vscraft-release-key.jks
-          ls -la _secrets/beeper-apk/
-
+          echo "вњ“ Keystore restored"
+      
       - name: Build Release APK
         run: |
           chmod +x ./gradlew
           ./gradlew assembleRelease
-
+      
       - name: Upload to Release
         uses: softprops/action-gh-release@v1
         with:
